@@ -694,7 +694,7 @@ def pos_41labels_conversion(label_in: list | np.ndarray, threshold: list | tuple
 def download_ds() -> None:
     """Download the public SolDet data set.
 
-    This will expand the compressed files into the currently set experimental folder.
+    This will expand the compressed files into the currently set project folder.
     """
     data_path, _ = config()
 

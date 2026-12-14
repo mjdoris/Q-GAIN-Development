@@ -6,7 +6,7 @@ To start, import the Q-GAIN library. Q-GAIN will check to confirm if a configura
 data_path = \<path to home directory\>/qgain\
 def_exp_name = default_ds
 
-These point to the target directories which hold the required folder structure to run Q-GAIN. The <em>data_path</em> points to the directory all experimental data folders will reside in. An experiment can be specified with <em>def_exp_name</em>, which will set the target directory for where Q-GAIN's class data will be saved to. The default structure is,
+These point to the target directories which hold the required folder structure to run Q-GAIN. The <em>data_path</em> points to the directory all experimental data folders will reside in. A new analysis project can be specified with <em>def_exp_name</em>, which will set the target directory for where Q-GAIN's class data will be saved to. The default structure is,
 
 data_path\
 |- def_exp_name\
@@ -18,7 +18,7 @@ data_path\
 
 Class data folders reside within the <em>data_files</em> directory, and their naming depends on the information specified during the import process. Data location and their coresponding tag are kept within the roster file, residing within the <em>data_info</em> directory. Q-GAIN treats the tag metadata as a value which differentiates one type of data from another.
 
-Multiple experiment folders can reside in a data path, and any detector objects created will reference the current def_exp_name. Changing to a different experiment folder requires creating another detector object. If the current directory is not found during detector instantiation then the default foldser structure is created.
+Multiple project folders can reside in a data path, and any detector objects created will reference the current <em>def_exp_name</em>. Changing to a different project folder requires creating another detector object. If the current directory is not found during detector instantiation then the default folder structure is created.
 
 Although you can modify the configuration file manually, helper functions exist to do this for you.
 
@@ -29,7 +29,7 @@ To change the data path you can use the utility function change_path().
 qgain.change_path('../Documents/Machine Learning/Detectors/')
 ```
 
-To change the current experiment directory you can use change_exp().
+To change the current project directory you can use change_exp().
 
 
 ```python

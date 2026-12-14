@@ -263,7 +263,7 @@ class SolitonDetector(Detector):
     def import_data(self, path: str, target: str = "xy", atoms_name: str = "atoms", bg_name: str = "background",
                     probe_name: str = "probe", label: int = 9, width: int = 164, height: int = 132,
                     kwargs: dict | None = None) -> None:
-        """Import new data into the class folders of the current experiment.
+        """Import new data into the class folders of the current project.
 
         This function will call the Q-GAIN processing function with the original SolDet parameters to import new data
         from HDF files and preprocess the data to make it suitable for use in SolDet.
@@ -324,7 +324,7 @@ class SolitonDetector(Detector):
 
         Specifying any of the options 'classifier', 'object detector', 'pie classifier', or 'quality estimator' in the
         argument model_list will make the function use those features. The argument model_paths can be used to dictate
-        the trained model files in the models folder of the experiment path. If none are found then the function will
+        the trained model files in the models folder of the project path. If none are found then the function will
         attempt to use provided files. Results are saved in the dictionary for each sample.
 
         Parameters

@@ -2,7 +2,7 @@
 
 ## Training ML Models
 
-To train the ML models you can use the Detector function train_nn(). The argument *model_list* specifies which models to train on the data. This expects a list of the available models, 'classifier' or 'object detector'. The arguments *epochs* and *patience* control how long to train the models. The trained weights will be saved to the models folder in your experiment directory. Other arguments and their descriptions can be found in the API reference for the function.
+To train the ML models you can use the Detector function train_nn(). The argument *model_list* specifies which models to train on the data. This expects a list of the available models, 'classifier' or 'object detector'. The arguments *epochs* and *patience* control how long to train the models. The trained weights will be saved to the models folder in your project directory. Other arguments and their descriptions can be found in the API reference for the function.
 
 ```python
 from qgain.soldet import soliton_detector
@@ -44,7 +44,7 @@ Just as in the ML case, this function can also fit to external data rather than 
 
 ## Making Use of The Analysis Tools
 
-To use any of these analysis tools you can make use of the use_models() function of a detector. Specific tools can be specified with the *model_list* argument. If none are given then the detector will attempt to use all available tools. The argument *model_paths* can be used to dictate any saved ML weight files or statistical tool parameter states located in the models folder of the experiment path. These files should end in the name of the tool being used. Results are saved in the data dictionary for each sample.
+To use any of these analysis tools you can make use of the use_models() function of a detector. Specific tools can be specified with the *model_list* argument. If none are given then the detector will attempt to use all available tools. The argument *model_paths* can be used to dictate any saved ML weight files or statistical tool parameter states located in the models folder of the project path. These files should end in the name of the tool being used. Results are saved in the data dictionary for each sample.
 
 ```python
 from qgain.soldet import soliton_detector

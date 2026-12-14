@@ -37,8 +37,8 @@ class Detector:
     CONFIG.ini, exists in its package path. If not this is created with default values.
 
     These set up the target directories for the required folder structure. The data_path points to the
-    directory all experimental data folders will reside in. An experiment can be specified with def_exp_name, which
-    will set the target directory for where Q-GAIN's data will be saved to.
+    directory all experimental data folders will reside in. An analysis project can be specified with def_exp_name,
+    which will set the target directory for where Q-GAIN's data will be saved to.
 
     .. code-block::
 
@@ -50,8 +50,8 @@ class Detector:
             |- models
         |- ...
 
-    Multiple experiment folders can reside in the data path, and any detector objects created will reference the
-    current def_exp_name. Changing to a different experiment folder requires creating another Detector object.
+    Multiple project folders can reside in the data path, and any detector objects created will reference the
+    current def_exp_name. Changing to a different project folder requires creating another Detector object.
 
     Aspects of Q-GAIN can be replaced by replacing the function calls in the initialization process.
     These will override the default behavior of the library.
@@ -67,7 +67,7 @@ class Detector:
     ----------
     process_fn : Callable Function
         The function to be called for preprocessing when importing new data.
-        This is called when invoking import_data to add new data to an experimental folder.
+        This is called when invoking import_data to add new data to a project folder.
     od_model : pytorch Module
         The ML model to use for object detection in Q-GAIN.
         (default = None)
@@ -131,7 +131,7 @@ class Detector:
         ----------
         process_fn : Callable Function
             The function to be called for preprocessing when importing new data.
-            This is called when invoking import_data to add new data to an experimental folder.
+            This is called when invoking import_data to add new data to a project folder.
         od_model : pytorch Module
             The ML model to use for object detection in Q-GAIN.
             (default = None)
@@ -246,7 +246,7 @@ class Detector:
             raise ValueError(msg)
 
     def import_data(self, path: str, **kwargs: dict[str, Any]) -> None:
-        """Import new data into the class folders of the current experiment.
+        """Import new data into the class folders of the current project.
 
         This function will call whatever processing function has been set to preprocess the data and make it suitable
         for use in Q-GAIN. Processing functions should return a list like object of dictionaries with at minimum the
@@ -264,10 +264,10 @@ class Detector:
         dictionary these will be saved as an empty dataset whose attributes are the dictionary items.
 
         The key 'sub_dir' determines what sub directories are created in the data path. The Q-GAIN library will attempt
-        to create this structure in whatever the current experiment path is set to.
+        to create this structure in whatever the current project path is set to.
 
         If the key 'filename' is found then HDF data point files are saved with that naming scheme. Otherwise the files
-        will be saved prepended with the current experiment name.
+        will be saved prepended with the current project name.
 
         Parameters
         ----------
@@ -349,7 +349,7 @@ class Detector:
         """Train machine learning based models.
 
         This will train the specified models. The resulting weights of the trained models are saved to the models
-        folder of the current experiment.
+        folder of the current project.
 
         Parameters
         ----------
@@ -426,7 +426,7 @@ class Detector:
         """Fit specified models to data.
 
         Define any statistical based methods by fitting them to the data loaded into the detector.
-        Any saved fits are placed in the current experiment's models folder.
+        Any saved fits are placed in the current project's models folder.
         For more control use the stat controller directly.
 
         Parameters
@@ -440,7 +440,7 @@ class Detector:
             None. If this argument is provided a value the fitting will occur on that data instead.
             (default = None)
         save : bool
-            This determines whether to save the fitted tools to disk in the experiment's models folder.
+            This determines whether to save the fitted tools to disk in the project's models folder.
             (Default = False)
 
         """
@@ -453,7 +453,7 @@ class Detector:
 
         Specifying any of the options 'classifier', 'object detector', or any other names of ML tools in the argument
         *model_list* will make the function use those features. The argument *model_paths* can be used to dictate the
-        trained model files in the models folder of the experiment path. Results are saved in the dictionary for each
+        trained model files in the models folder of the project path. Results are saved in the dictionary for each
         sample.
 
         For the ML models the results are saved to the dictionary for each sample under a key with the name of the ML
@@ -697,8 +697,8 @@ class Detector:
         """Export internal data samples to a new dataset.
 
         By default this will save the following keys and its data: 'data' and 'tag'. Additional keys can be saved by
-        using the keys argument. Data is saved in the experimental directory with the current data and time prepended by
-        'DS'.
+        using the keys argument. Data is saved in the current project directory with the current date and time
+        prepended by 'DS'.
 
         Parameters
         ----------

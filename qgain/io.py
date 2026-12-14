@@ -221,12 +221,12 @@ def process_data(path: str, target: str, atoms_name: str, bg_name: str, probe_na
 
 
 def load_data(path: str, tags: list, *, minmax: list | None = None, scale: bool = False) -> list[dict]:
-    """Load data from the sub directories listed in the roster file of the currently set experimental folder.
+    """Load data from the sub directories listed in the roster file of the currently set project folder.
 
     Parameters
     ----------
     path : string
-        The path to the experimental folder.
+        The path to the project folder.
     tags : list
         The data to load. Labels specified here will load all files in the corresponding folder.
     scale : boolean

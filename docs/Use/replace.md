@@ -21,7 +21,7 @@ Further customization can be achieved by overriding the parent methods of a dete
 Examples of building new detectors and using them can be found in the Examples repository located on the [Q-GAIN GitHub organization](https://github.com/Q-GAIN/Examples).
 
 ## Processing Data for Import
-Before data can be loaded into a detector and analyzed it must be imported. This prepares the data and attaches any relevant metadata information. This process need only be done once and data can then be repeatedly loaded into any future detectors that point to that experiment directory.
+Before data can be loaded into a detector and analyzed it must be imported. This prepares the data and attaches any relevant metadata information. This process need only be done once and data can then be repeatedly loaded into any future detectors that point to that project directory.
 
 The processing function should be written to import data such that it satisfies Q-GAIN's requirements to function, or the requirements of any modules you replace. Replacing the processing functionality with your own can be done by providing a callable function to the *process_fn* argument during initialization.
 
@@ -37,7 +37,7 @@ The keys 'tag' and 'path' (derived from 'sub_dir') will be saved to the roster f
 
 The key 'sub_dir' determines what sub directories are created in the data path.
 
-If the key 'filename' is found then HDF data point files are saved with that naming scheme. Otherwise the files will be saved prepended with the current experiment name.
+If the key 'filename' is found then HDF files are saved with that naming scheme. Otherwise the files will be saved prepended with the current project's name.
 
 ```python
 from qgain import Detector

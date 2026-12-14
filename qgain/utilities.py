@@ -426,9 +426,9 @@ def config() -> tuple[Path, str]:
     Returns
     -------
     exp_path : Path
-        A pathlib object pointing to where the experimental folders for Q-GAIN are located.
+        A pathlib object pointing to where the analysis project's folders for Q-GAIN are located.
     exp_name : str
-        The name of the currently set experiment.
+        The name of the currently set project.
 
     """
     qgain_path = Path(__file__).parent
@@ -468,12 +468,12 @@ def config() -> tuple[Path, str]:
 
 
 def change_exp(value: str) -> None:
-    """Change the current experiment folder in Q-GAIN.
+    """Change the current project folder in Q-GAIN.
 
     Parameters
     ----------
     value: str
-        The name of the experiment to switch to.
+        The name of the project to switch to.
 
     """
     qgain_path = Path(__file__).parent
@@ -490,7 +490,7 @@ def change_exp(value: str) -> None:
 
 
 def change_path(value: str) -> None:
-    """Change the path to where the experimental folders for Q-GAIN are kept.
+    """Change the path to where the project folders for Q-GAIN are kept.
 
     Parameters
     ----------

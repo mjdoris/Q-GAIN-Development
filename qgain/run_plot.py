@@ -22,7 +22,7 @@ class PlotControl(Control):
         Parameters
         ----------
         exp_path : str
-            The path to where the current experiment resides.
+            The path to where the current project resides.
 
         """
         super().__init__(call_fn=self.plot)
