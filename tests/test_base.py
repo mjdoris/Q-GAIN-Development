@@ -7,10 +7,12 @@ from typing import Any
 import pickle
 import shutil
 
-from pandas import read_html
 from qgain.control import Control
 from qgain.detector import Detector
 from qgain.run_plot import PlotterTool
+import qgain
+
+from pandas import read_html
 from torch import Tensor, from_numpy
 from torch.nn import L1Loss, Linear, Module, SmoothL1Loss
 from torch.utils.data import Dataset
@@ -18,7 +20,6 @@ import h5py
 import matplotlib as mpl
 import numpy as np
 import pytest
-import qgain
 
 mpl.use("Agg")
 
@@ -137,14 +138,22 @@ def import_func(path: None, ret_type: str) -> list:
         print(path)
     if ret_type == "numpy":
         data = np.array([1, 2, 3])
-    if ret_type == "list":
+    elif ret_type == "list":
         data = ["Hello World.", "The answer is 42."]
-    if ret_type == "dict":
+    elif ret_type == "dict":
         data = {"token": "Hello World", "vector": np.array([1, 2, 3])}
-    if ret_type == "str":
+    elif ret_type == "str":
         data = "Hello World"
-    if ret_type == "val":
+    elif ret_type == "val":
         data = 42
+    elif ret_type == "data_exc":
+        return [{"tag": "test", "type": ret_type, "sub_dir": "test", "test_dic": {"P1": 42}, "test_list": ["Hi"]}]
+    elif ret_type == "tag_exc":
+        return [{"data": None, "type": ret_type, "sub_dir": "test", "test_dic": {"P1": 42}, "test_list": ["Hi"]}]
+    elif ret_type == "path_exc":
+        return [{"data": None, "tag": "test", "type": ret_type, "test_dic": {"P1": 42}, "test_list": ["Hi"]}]
+    else:
+        data = None
     return [{"data": data, "tag": "test", "type": ret_type, "sub_dir": "test", "test_dic": {"P1": 42},
              "test_list": ["Hi"]}]
 
@@ -219,6 +228,16 @@ def test_import(tmp_path: Path) -> None:
     qd.import_data(path=None, ret_type="val")
     assert tmp_path.joinpath("test_exp", "data", "data_files", "test").is_dir()
     assert tmp_path.joinpath("test_exp", "data", "data_files", "test", "test_exp_4.h5").is_file()
+
+    with pytest.raises(ValueError,
+                       match=r"Q-GAIN requires a 'data' key which holds the data sample to be analyzed."):
+        qd.import_data(path=None, ret_type="data_exc")
+    with pytest.raises(ValueError,
+                           match=r"Q-GAIN requires a 'sub_dir' key to indicate a directory name to save this data to."):
+        qd.import_data(path=None, ret_type="path_exc")
+    with pytest.raises(ValueError,
+                           match=r"Q-GAIN requires a 'tag' key to provide some form of descriptor of this data."):
+        qd.import_data(path=None, ret_type="tag_exc")
 
 
 def test_load(tmp_path: Path) -> None:

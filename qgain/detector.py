@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
-import datetime
+import datetime as dt
 import pickle
 
 from qgain.io import load_data, process_data
@@ -302,6 +302,16 @@ class Detector:
 
         for sample in tqdm(data, desc="Writing data files.."):
             sample_name = self.exp_name + f"_{i}" if "filename" not in sample else Path(sample["filename"]).stem
+            if "tag" not in sample:
+                msg = "Q-GAIN requires a 'tag' key whose corresponding value provides some descriptor of this data."
+                raise ValueError(msg)
+            if "sub_dir" not in sample:
+                msg = "Q-GAIN requires a 'sub_dir' key whose corresponding value indicates a directory name to save "
+                msg += "this data to."
+                raise ValueError(msg)
+            if "data" not in sample:
+                msg = "Q-GAIN requires a 'data' key whose corresponding value holds the data sample to be analyzed."
+                raise ValueError(msg)
             with h5py.File(roster_path, mode) as h5_file:
                 ds = h5_file.create_dataset(sample_name, data=h5py.Empty("f"), dtype="f", shape=None)
                 ds.attrs["tag"] = sample["tag"]
@@ -641,10 +651,10 @@ class Detector:
         df = pd.DataFrame.from_dict(export, "index")
 
         if export_type == "csv":
-            file_path = directory.joinpath("export_{}.csv".format(datetime.datetime.now().strftime("%Y%m%d_%H%M%S")))
+            file_path = directory.joinpath("export_{}.csv".format(dt.datetime.now().strftime("%Y%m%d_%H%M%S")))
             df.to_csv(file_path, index=False)
         elif export_type == "hdf":
-            file_path = directory.joinpath("export_{}.h5".format(datetime.datetime.now().strftime("%Y%m%d_%H%M%S")))
+            file_path = directory.joinpath("export_{}.h5".format(dt.datetime.now().strftime("%Y%m%d_%H%M%S")))
             with h5py.File(file_path, "w") as h5_file:
                 for idx, val in export.items():
                     g = h5_file.create_group(str(idx))
@@ -659,14 +669,14 @@ class Detector:
                         else:
                             g.attrs[str(key)] = val[key]
         elif export_type == "html":
-            file_path = directory.joinpath("export_{}.html".format(datetime.datetime.now().strftime("%Y%m%d_%H%M%S")))
+            file_path = directory.joinpath("export_{}.html".format(dt.datetime.now().strftime("%Y%m%d_%H%M%S")))
             df.to_html(file_path, index=False)
         elif export_type == "pkl":
-            file_path = directory.joinpath("export_{}.pkl".format(datetime.datetime.now().strftime("%Y%m%d_%H%M%S")))
+            file_path = directory.joinpath("export_{}.pkl".format(dt.datetime.now().strftime("%Y%m%d_%H%M%S")))
             with file_path.open("wb") as f:
                 pickle.dump(export, f, pickle.HIGHEST_PROTOCOL)
         elif export_type == "numpy":
-            file_path = directory.joinpath("export_{}.npy".format(datetime.datetime.now().strftime("%Y%m%d_%H%M%S")))
+            file_path = directory.joinpath("export_{}.npy".format(dt.datetime.now().strftime("%Y%m%d_%H%M%S")))
             np.save(file_path, export)
         else:
             msg = "Invalid value passed to type."
@@ -718,7 +728,7 @@ class Detector:
                     new_sample[key] = sample[key]
             target_data += [new_sample]
 
-        save_folder = "DS_{}".format(datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+        save_folder = "DS_{}".format(dt.datetime.now().strftime("%Y%m%d_%H%M%S"))
         roster_path = self.exp_path.joinpath(save_folder, "data", "data_info")
         if not roster_path.is_dir():
             roster_path.mkdir(parents=True)
